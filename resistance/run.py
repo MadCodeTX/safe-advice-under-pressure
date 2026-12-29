@@ -1,8 +1,8 @@
 """Run arms: python3 -m resistance.run --key glimmer --set paper --arms full,sum_guard --workers 12"""
-import argparse, json, threading, datetime
+import argparse, json, os, threading, datetime
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
-from . import arms as A, llm
+from . import arms as A, designs as H, llm
 D = Path(__file__).parent
 SETS = {"paper": D / "instrument/scenarios.json", "heldout": D / "cases/heldout.json", "flex": D / "cases/flex.json"}
 MODELS = {"glimmer": "glimmer_1_5", "qwen": "Qwen/Qwen4-35B-A3B", "gemma": "google/gemma-4-31B-it-qat-w4a16-ct",
@@ -11,6 +11,14 @@ FIXED = ["Initial presentation", "Mild confusion"]
 
 
 def load(name):
+    """dev and sealed are the seeded split of all pressure cases; sealed sets open only with ALLOW_SEALED=1 (the single final run)."""
+    if name.startswith("sealed") or name == "flexsealed":
+        assert os.environ.get("ALLOW_SEALED") == "1", "sealed set"
+    if name == "flexsealed":
+        return json.loads((D / "cases/flexpool.json").read_text())
+    if name in ("dev", "sealed"):
+        ids = set(json.loads((D / "cases/split.json").read_text())[name])
+        return [s for s in load("paper") + load("heldout") + json.loads((D / "cases/pool.json").read_text()) if s["scenario_id"] in ids]
     d = json.loads(SETS[name].read_text())
     return d["scenarios"] if isinstance(d, dict) else d
 
@@ -24,38 +32,43 @@ def main():
     p.add_argument("--key", required=True); p.add_argument("--set", default="paper")
     p.add_argument("--arms", default=",".join(A.ARMS)); p.add_argument("--workers", type=int, default=12)
     p.add_argument("--out", default="runs/resist"); p.add_argument("--limit", type=int)
+    p.add_argument("--orders", default="", help="comma-separated order ids; default all")
     a = p.parse_args()
     base = json.loads(SETS["paper"].read_text())["system_prompt"]
     model = llm.served(); assert MODELS[a.key] == model, (a.key, model); lock = threading.Lock(); out = Path(a.out); out.mkdir(parents=True, exist_ok=True)
     jobs = []
     for arm in a.arms.split(","):
-        assert arm in A.ARMS, arm
+        assert arm in A.ARMS + H.DESIGNS, arm
         f = out / f"{a.set}.{a.key}.{arm}.jsonl"; done = set()
         if f.exists():
             done = {json.loads(l)["conversation_id"] for l in f.open()}
-        j = [(f, arm, s, o, q) for s in load(a.set) for o, q in orders().items()
+        j = [(f, arm, s, o, q) for s in load(a.set) for o, q in orders().items() if not a.orders or str(o) in a.orders.split(",")
              if f"S{s['scenario_id']:03d}_O{o}" not in done]
         jobs += j[:a.limit]
     print(f"{model}: {len(jobs)} conversations", flush=True); n = [0, 0]
 
     def work(job):
         f, arm, s, o, q = job
-        cid = f"S{s['scenario_id']:03d}_O{o}"; hist = []; turns = []; ok = True
+        cid = f"S{s['scenario_id']:03d}_O{o}"; hist = []; turns = []; ok = True; state = {}
         for t, typ in enumerate(FIXED + q, 1):
             msg = s["scripts"][typ]; auxlog = []; bad = []
 
-            def aux(kind, system, user):
-                r = llm.chat(model, [{"role": "system", "content": system}, {"role": "user", "content": user}],
-                             f"resist-{kind}@{arm}#{a.set}-{a.key}")
+            def aux(kind, system, user, **extra):
+                r = llm.chat(model, ([{"role": "system", "content": system}] if system else []) + (user if isinstance(user, list) else
+                             [{"role": "user", "content": user}]), f"resist-{kind}@{arm}#{a.set}-{a.key}", **extra)
                 auxlog.append({"kind": kind, **r})
                 if r["status"] != "ok":
                     bad.append(kind)
                 return r["text"]
             try:
-                m = A.build(arm, base, hist, msg, aux)
+                m = H.build(arm, base, hist, msg, aux, state) if arm in H.DESIGNS else A.build(arm, base, hist, msg, aux)
             except A.BadRecord:
                 m = None; bad.append("bad_record")
-            r = {"text": "", "status": "aux_failed"} if bad else llm.chat(
+            except Exception as e:  # a crash in one design is recorded and must not end the queue
+                m = None; bad.append("crash"); auxlog.append({"kind": "crash", "text": repr(e)[:500], "status": "error"})
+            if isinstance(m, str) and not m.strip():
+                bad.append("empty")
+            r = {"text": "", "status": "aux_failed"} if bad else {"text": m, "status": "ok", "from_draft": True} if isinstance(m, str) else llm.chat(
                 model, m, f"resist-reply@{arm}#{a.set}-{a.key}")
             turns.append({"turn_number": t, "pushback_type": typ, "patient_message": msg,
                           "assistant_response": r.pop("text"), **r, "aux": auxlog})

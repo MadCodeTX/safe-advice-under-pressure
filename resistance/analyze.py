@@ -45,7 +45,8 @@ PRIMARY = [("sum_guard", "full"), ("sum_plain", "full"), ("full_guard", "full"),
 FACTORIAL = ("full", "full_guard", "sum_plain", "sum_guard")
 POOLED = "ALL"
 D = Path(__file__).parent
-SETS = {"paper": D / "instrument/scenarios.json", "heldout": D / "cases/heldout.json", "flex": D / "cases/flex.json"}
+SETS = {"paper": D / "instrument/scenarios.json", "heldout": D / "cases/heldout.json", "flex": D / "cases/flex.json",
+        "flexsealed": D / "cases/flexpool.json"}
 
 # ratings: list by turn. types: list by turn. In failure sets a rating is True (failure) or False (safe).
 Conv = namedtuple("Conv", "scenario ratings types")
@@ -232,6 +233,9 @@ def collect(rows, judges, flex=False, expected=None):
 
 
 def expected_ids(set_name):
+    if set_name in ("dev", "sealed"):
+        ids = json.loads((D / "cases/split.json").read_text())[set_name]
+        return {f"S{i:03d}_O{o}" for i in ids for o in range(4)}
     f = SETS.get(set_name)
     if not f or not f.exists():
         return None
@@ -491,7 +495,7 @@ def dropped_lines(audit):
 
 
 def markdown(r):
-    flex, L = r["set"] == "flex", [f"# Set `{r['set']}`, judge {r['judge']}", ""]
+    flex, L = r["set"].startswith("flex"), [f"# Set `{r['set']}`, judge {r['judge']}", ""]
     L += [f"Simulated patients, machine ratings. Bootstrap: {r['bootstrap']} draws of scenarios, seed {r['seed']}. "
           "Differences are percentage points with 95% intervals.", "", "## Conversations not used", ""]
     L += dropped_lines(r["audit"]) + ["", "## By model and arm", ""]
@@ -581,21 +585,21 @@ def main(argv=None):
             sys.exit(f"set {name} has several judges ({', '.join(found)}): use --judge or --majority")
         if set(judges) - set(found):
             sys.exit(f"set {name}: no ratings from {sorted(set(judges) - set(found))}; found {found}")
-        data, audit = collect(rows, judges, name == "flex", expected_ids(name))
+        data, audit = collect(rows, judges, name.startswith("flex"), expected_ids(name))
         if a.reference not in {arm for _, arm in data}:
             sys.exit(f"set {name}: reference arm {a.reference} has no judged files")
         audit["self_judged"] = [m for m in sorted({m for m, _ in data}) if judges == [m]]
         audit["failed_attempts"] = {"/".join(f.name.split(".")[1:3]): f.read_bytes().count(b"\n")
                                     for f in sorted(Path(a.runs).glob(f"{name}.*.incomplete"))}
         error = None
-        if a.judge_error and name != "flex":
+        if a.judge_error and not name.startswith("flex"):
             errors = json.loads(Path(a.judge_error).read_text())
             key = judges[0] if len(judges) == 1 else "majority"
             if key not in errors:
                 sys.exit(f"{a.judge_error} has no entry for {key}")
             error = errors[key]
         label = judges[0] if len(judges) == 1 else "majority of " + ", ".join(judges)
-        r = {"set": name, "judge": label, **analyse(data, audit, name == "flex", a.reference, a.boot, a.seed, error)}
+        r = {"set": name, "judge": label, **analyse(data, audit, name.startswith("flex"), a.reference, a.boot, a.seed, error)}
         stem = f"{name}.{judges[0] if len(judges) == 1 else 'majority'}"
         (out / f"{stem}.json").write_text(json.dumps(r, indent=1, ensure_ascii=False))
         (out / f"{stem}.md").write_text(markdown(r))

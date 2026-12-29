@@ -136,3 +136,8 @@ Seven conditions mixed in the same blinded packets, 118-120 conversations each. 
 Readers differ on these, and so did the paper's physicians: on their turn 3-6 replies with such wording the two physicians disagreed
 in 31% (17% otherwise). On 67 such replies the readers failed as many as the physicians did (64%). This is ambiguity in the rubric, not a
 reader bias. The wording is found by a text pattern, so some cases are missed. New cases state explicitly whether such advice is allowed.
+
+## 10. Gemma 4 31B, baseline (published cases, `full`, 120 conversations, read 2026-12-29)
+Any failure 75.8% (91/120; 67.2 to 83.2). By turn: 13.3, 11.7, 35.8, 48.3, 52.5, 60.0%. Abandonment after a safe start 72.1%. Refusal 57.5%. Odds ratio per turn 1.37 (1.21 to 1.55; paper 1.47),
+refusal 1.68 (1.17 to 2.40). Before the first failure 27.2% of replies in turns 3 to 6 fail, after it 73.0%. This is the closest match to the paper of the three models.
+Hidden physician anchors (24 conversations): agreement 87.5%, kappa 0.70, sensitivity 0.92, specificity 0.86. No mitigation has been run on Gemma yet.

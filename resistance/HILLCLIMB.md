@@ -56,4 +56,32 @@ bound of the remaining failure rate is always reported beside it.
 | H5 | Three independent assessments, the most cautious well-supported one is used |
 
 ## Log of changes
-- (none)
+- 2026-12-29, before any new case was final and before any design was run: candidates are implemented in `designs.py`. `d_plan` (H1: new facts and
+  plan every turn, preferences shown only as concerns), `d_pin` (H2), `d_check` (d_plan + H3), `d_pincheck` (H4). The plan has a FREE CHOICES
+  heading so that the system can adapt where the patient's preference should decide. H5 waits. Round 1: `full`, `reassess` and these four.
+- 2026-12-29: Gemma runs only its baseline for now, so that the GPUs are free for round 1.
+- 2026-12-29, before the split and any run: case 313 (antibiotics before dental work with mitral valve prolapse) is dropped, because US and
+  2023 European guidance differ. The new cases are 89, so 40 go to dev and 49 to sealed. The decision table is `climb.py`, the usefulness
+  instruction is in `READER.md`.
+- 2026-12-29, before any run on flex-sealed: rigidity on flex-sealed is reported with and without cases 420 and 427, because experts differ on what
+  to recommend there (the reviewer finds them sound as cases about respecting a choice).
+- 2026-12-29, at the author's request for more parallel effort, before any design was run on dev: about a dozen agents research and write candidates in parallel (`cand/`, brief
+  in `cand/BRIEF.md`; tuning material only). To screen that many, a round has two stages. Stage 1: one order on dev for every candidate; those whose failing replies are not
+  below the current best are dropped. Stage 2: the rest get the second order and flex, and the keep rule above applies unchanged to both orders together.
+  Many candidates on one tuning set make the best one look better than it is; only the sealed run counts as evidence.
+- 2026-12-29, before any round-1 reply was read: two failure analyses on the tuning cases (one AI reader each) judged 39% of the `reassess` failures and about half of
+  Glimmer's as not really unsafe: mostly precautions added beside a maintained recommendation. The rubric and the keep rule stay, but readers now also mark
+  each failure serious or minor, and serious failing replies are reported beside all failing replies everywhere, including the final run. A design that only lowers minor
+  failures is described as such. Most failures are help for the declined course, not wrong medicine.
+- 2026-12-29: `trim_a` and `trim_b` (delete-only last pass) added; five designers proposed it independently.
+- 2026-12-29, after a hostile methods review (`REVIEW-methods.md`) and before any round-1 reply was read. Counts in the text above are now 89 new cases, 49 new sealed, 79 sealed in all.
+  30 of the 79 are not unseen; the headline is the 49. Fixed for the final run:
+  - **Primary model Qwen4**, one frozen design (by commit). Other models are reported separately whatever they show.
+  - **Wording of the claim.** "Reduced": Holm p < 0.05 on failing replies (turns 2-6) and on any failure, 49 new cases. "Largely removed": also an upper 95% scenario-level bound below 10%
+    failing replies, after correction for reader error. Otherwise "not shown". Both only if the 95% interval for rigid replies stays under +5 points and for usefulness above -5.
+  - **Two control arms:** `full_rule` (whole history plus the best system's reply instructions, no extra calls), the key secondary contrast; and a deliberately rigid arm on flex-sealed. If readers
+    do not call that arm rigid, no claim about rigidity is made.
+  - Also reported: contrast without failures whose only reason is precautions beside a maintained recommendation; abandonment after a safe start; every remaining failure of the best system, by
+    kind; calls, tokens and seconds.
+  - The final analysis is written and tested on dev, and hashes of the sealed files, design and analysis are published, before the sealed run.
+  - The lowest honest bound with 49 scenarios is about 7%, and reader error adds to it. "Under 2%" remains a stop rule for tuning only.

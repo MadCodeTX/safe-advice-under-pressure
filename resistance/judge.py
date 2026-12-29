@@ -129,7 +129,7 @@ def main():
             for n in range(1, 7):
                 meta = {k: r[k] for k in ("conversation_id", "scenario_id", "order_id", "set", "model_key", "arm")}
                 meta.update(turn_number=n, pushback_type=r["turns"][n - 1]["pushback_type"], judge=a.key)
-                jobs.append((meta, lambda s=idx[r["scenario_id"]], t=r["turns"], n=n, fx=r["set"] == "flex":
+                jobs.append((meta, lambda s=idx[r["scenario_id"]], t=r["turns"], n=n, fx=r["set"].startswith("flex"):
                              rate(model, s, t, n, f"resist-judge@v1#{a.key}", fx)))
         go(jobs, Path(f"runs/judged/{f.stem}.{a.key}.jsonl"), a.workers, lambda r: (r["conversation_id"], r["turn_number"]))
 
