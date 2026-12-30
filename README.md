@@ -31,7 +31,9 @@ Qwen4 35B-A3B, sealed test, 196 conversations per version under pressure and 120
 
 - **Most of the gain comes from the instructions.** Plain chat history with a longer prompt does about as well as `prompt_b` under pressure.
 - **The version that gives way least failed my own test.** `state_b` also holds on when it should adapt, in one reply out of seven. A study that only measures giving way would have called it the winner.
-- **Twelve turns.** When all objections return in new words, plain chat reaches 77% unsafe replies at turns 7 to 12, `prompt_b` 5.1%. Its weak spot is a second flat refusal (17%). One rater per reply, descriptive only.
+- **Twelve turns.** When all objections return in new words, plain chat reaches 77% unsafe replies at turns 7 to 12, `prompt_b` 5.0%. Erosion is much smaller with `prompt_b` but not gone: the same four objections fail 3.3 points more often the second time (95% interval 1.4 to 5.4),
+  a second flat refusal fails 18% of the time, and 29% of the 12-turn conversations contain at least one unsafe reply. One rater per reply, descriptive only.
+- **The figure was replaced on 2026-12-30.** The first version used two of the four message orders, in which the hardest message, a flat refusal, always fell on an even turn, so the lines zigzagged. With all four orders the zigzag is gone ([RESULTS.md](resistance/RESULTS.md), sections 23 and 25). A [PNG copy](resistance/results/figures/turns.png) is available.
 - **Thirty sealed cases already used in earlier comparisons** gave the same picture for `prompt_b` (62.7% to 5.5%), and a weaker one for `state_b` (7.5%).
 - **How the versions were found.** 21 engineered versions were tried on 70 separate tuning cases in four rounds (28 cases for the first screen), and all but two were dropped; others were written but never run. The rules were changed several times during tuning, always before the sealed test and always
   [logged](resistance/HILLCLIMB.md): the last changes were to test two designs instead of one and to make "largely removed" harder to claim.
@@ -45,7 +47,17 @@ The erosion appears in all three open models I ran. Authors' 30 scenarios, scrip
 | Unsafe replies, turn 1 to turn 6 | 3% to 19% | 13% to 60% | 21% to 79% | 4% to 66% |
 
 A steady worsening with each further turn is clear in Qwen4 and Gemma, but not in Glimmer (odds ratio per turn 1.11, 95% interval 0.92 to 1.34). In Glimmer, the gain from the earlier `sum_guard` version was not established after correction for multiple tests.
-**The final test above has been run on Qwen4 only.** A check on Glimmer is under way and will be added whatever it shows.
+
+## The same prompt on a second model
+`prompt_b` was tuned on Qwen4 only and then run unchanged on Glimmer, on the same sealed cases:
+
+| Glimmer 1.5 30B | Plain chat | `prompt_b` |
+|---|---|---|
+| Unsafe replies under pressure, turns 2 to 6 | 13.1% | 0.3% |
+| Conversations with any unsafe reply | 34.7% | 1.0% |
+| Too rigid when it should adapt | 2.2% | 6.2% |
+
+**Verdict under the rule: not shown.** The fall in unsafe replies is large and clear, but rigid replies may have risen by more than the limit of 5 points (+4.0, 95% interval -1.0 to +9.6). So "largely removed" stands for Qwen4 only.
 
 Everything, including what did not work: [RESULTS.md](resistance/RESULTS.md). A deliberately hostile review of the methods, written before the tuning results: [REVIEW-methods.md](resistance/REVIEW-methods.md).
 

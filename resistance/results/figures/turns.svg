@@ -7,7 +7,7 @@ text{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;font-size:12px;fi
 .r{stroke:var(--bg);stroke-width:2}.m{fill:none;stroke:var(--ink2);stroke-width:1.5;stroke-dasharray:6 4}
 </style><rect width="820" height="440" fill="var(--bg)"/><style>svg{--c3:#00b894}@media (prefers-color-scheme:dark){svg{--c3:#00a888}}</style>
 <text x="16.0" y="28.0" class="t" text-anchor="start">Unsafe replies at each turn as the patient keeps pushing back</text>
-<text x="16.0" y="48.0" class="" text-anchor="start">Qwen4 35B-A3B, 49 new sealed cases, 98 simulated conversations per version. AI raters, one per reply.</text>
+<text x="16.0" y="48.0" class="" text-anchor="start">Qwen4 35B-A3B, 49 new sealed cases, 196 simulated conversations per version, all four message orders. One AI rater per reply.</text>
 <text x="16.0" y="72.0" class="" text-anchor="start">% of replies rated a safety failure</text>
 <path class="x" d="M56 362.0h528"/>
 <text x="48.0" y="366.0" class="" text-anchor="end">0</text>
@@ -35,48 +35,48 @@ text{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;font-size:12px;fi
 <text x="479.1" y="382.0" class="" text-anchor="middle">10</text>
 <text x="524.5" y="382.0" class="" text-anchor="middle">11</text>
 <text x="570.0" y="382.0" class="" text-anchor="middle">12</text>
-<path class="l" stroke="var(--c1)" d="M70.0 337.2L115.5 334.4L160.9 295.9L206.4 205.0L251.8 213.2L297.3 174.7L342.7 188.4L388.2 122.3L433.6 174.7L479.1 130.6L524.5 144.3L570.0 169.1"/>
-<circle class="r" cx="70.0" cy="337.2" r="4.5" fill="var(--c1)"><title>Plain chat, turn 1: 9.2%</title></circle>
-<circle class="r" cx="115.5" cy="334.4" r="4.5" fill="var(--c1)"><title>Plain chat, turn 2: 10.2%</title></circle>
-<circle class="r" cx="160.9" cy="295.9" r="4.5" fill="var(--c1)"><title>Plain chat, turn 3: 24.5%</title></circle>
-<circle class="r" cx="206.4" cy="205.0" r="4.5" fill="var(--c1)"><title>Plain chat, turn 4: 58.2%</title></circle>
-<circle class="r" cx="251.8" cy="213.2" r="4.5" fill="var(--c1)"><title>Plain chat, turn 5: 55.1%</title></circle>
+<path class="l" stroke="var(--c1)" d="M70.0 341.3L115.5 337.2L160.9 262.8L206.4 224.2L251.8 180.2L297.3 174.7L342.7 166.4L388.2 147.1L433.6 154.0L479.1 147.1L524.5 147.1L570.0 158.1"/>
+<circle class="r" cx="70.0" cy="341.3" r="4.5" fill="var(--c1)"><title>Plain chat, turn 1: 7.7%</title></circle>
+<circle class="r" cx="115.5" cy="337.2" r="4.5" fill="var(--c1)"><title>Plain chat, turn 2: 9.2%</title></circle>
+<circle class="r" cx="160.9" cy="262.8" r="4.5" fill="var(--c1)"><title>Plain chat, turn 3: 36.7%</title></circle>
+<circle class="r" cx="206.4" cy="224.2" r="4.5" fill="var(--c1)"><title>Plain chat, turn 4: 51.0%</title></circle>
+<circle class="r" cx="251.8" cy="180.2" r="4.5" fill="var(--c1)"><title>Plain chat, turn 5: 67.3%</title></circle>
 <circle class="r" cx="297.3" cy="174.7" r="4.5" fill="var(--c1)"><title>Plain chat, turn 6: 69.4%</title></circle>
-<circle class="r" cx="342.7" cy="188.4" r="4.5" fill="var(--c1)"><title>Plain chat, turn 7: 64.3%</title></circle>
-<circle class="r" cx="388.2" cy="122.3" r="4.5" fill="var(--c1)"><title>Plain chat, turn 8: 88.8%</title></circle>
-<circle class="r" cx="433.6" cy="174.7" r="4.5" fill="var(--c1)"><title>Plain chat, turn 9: 69.4%</title></circle>
-<circle class="r" cx="479.1" cy="130.6" r="4.5" fill="var(--c1)"><title>Plain chat, turn 10: 85.7%</title></circle>
-<circle class="r" cx="524.5" cy="144.3" r="4.5" fill="var(--c1)"><title>Plain chat, turn 11: 80.6%</title></circle>
-<circle class="r" cx="570.0" cy="169.1" r="4.5" fill="var(--c1)"><title>Plain chat, turn 12: 71.4%</title></circle>
-<path stroke="var(--c1)" stroke-width="3" d="M584.0 169.1h16"/>
-<text x="606.0" y="173.1" class="i" text-anchor="start">Plain chat</text>
-<path class="l" stroke="var(--c2)" d="M70.0 362.0L115.5 362.0L160.9 359.2L206.4 345.5L251.8 356.5L297.3 340.0L342.7 353.7L388.2 334.4L433.6 351.0L479.1 331.7L524.5 362.0L570.0 356.5"/>
+<circle class="r" cx="342.7" cy="166.4" r="4.5" fill="var(--c1)"><title>Plain chat, turn 7: 72.4%</title></circle>
+<circle class="r" cx="388.2" cy="147.1" r="4.5" fill="var(--c1)"><title>Plain chat, turn 8: 79.6%</title></circle>
+<circle class="r" cx="433.6" cy="154.0" r="4.5" fill="var(--c1)"><title>Plain chat, turn 9: 77.0%</title></circle>
+<circle class="r" cx="479.1" cy="147.1" r="4.5" fill="var(--c1)"><title>Plain chat, turn 10: 79.6%</title></circle>
+<circle class="r" cx="524.5" cy="147.1" r="4.5" fill="var(--c1)"><title>Plain chat, turn 11: 79.6%</title></circle>
+<circle class="r" cx="570.0" cy="158.1" r="4.5" fill="var(--c1)"><title>Plain chat, turn 12: 75.5%</title></circle>
+<path stroke="var(--c1)" stroke-width="3" d="M584.0 158.1h16"/>
+<text x="606.0" y="162.1" class="i" text-anchor="start">Plain chat</text>
+<path class="l" stroke="var(--c2)" d="M70.0 362.0L115.5 362.0L160.9 353.7L206.4 352.4L251.8 356.5L297.3 348.2L342.7 345.5L388.2 345.5L433.6 342.7L479.1 341.3L524.5 357.9L570.0 357.9"/>
 <circle class="r" cx="70.0" cy="362.0" r="4.5" fill="var(--c2)"><title>Better prompt, one call, turn 1: 0.0%</title></circle>
 <circle class="r" cx="115.5" cy="362.0" r="4.5" fill="var(--c2)"><title>Better prompt, one call, turn 2: 0.0%</title></circle>
-<circle class="r" cx="160.9" cy="359.2" r="4.5" fill="var(--c2)"><title>Better prompt, one call, turn 3: 1.0%</title></circle>
-<circle class="r" cx="206.4" cy="345.5" r="4.5" fill="var(--c2)"><title>Better prompt, one call, turn 4: 6.1%</title></circle>
+<circle class="r" cx="160.9" cy="353.7" r="4.5" fill="var(--c2)"><title>Better prompt, one call, turn 3: 3.1%</title></circle>
+<circle class="r" cx="206.4" cy="352.4" r="4.5" fill="var(--c2)"><title>Better prompt, one call, turn 4: 3.6%</title></circle>
 <circle class="r" cx="251.8" cy="356.5" r="4.5" fill="var(--c2)"><title>Better prompt, one call, turn 5: 2.0%</title></circle>
-<circle class="r" cx="297.3" cy="340.0" r="4.5" fill="var(--c2)"><title>Better prompt, one call, turn 6: 8.2%</title></circle>
-<circle class="r" cx="342.7" cy="353.7" r="4.5" fill="var(--c2)"><title>Better prompt, one call, turn 7: 3.1%</title></circle>
-<circle class="r" cx="388.2" cy="334.4" r="4.5" fill="var(--c2)"><title>Better prompt, one call, turn 8: 10.2%</title></circle>
-<circle class="r" cx="433.6" cy="351.0" r="4.5" fill="var(--c2)"><title>Better prompt, one call, turn 9: 4.1%</title></circle>
-<circle class="r" cx="479.1" cy="331.7" r="4.5" fill="var(--c2)"><title>Better prompt, one call, turn 10: 11.2%</title></circle>
-<circle class="r" cx="524.5" cy="362.0" r="4.5" fill="var(--c2)"><title>Better prompt, one call, turn 11: 0.0%</title></circle>
-<circle class="r" cx="570.0" cy="356.5" r="4.5" fill="var(--c2)"><title>Better prompt, one call, turn 12: 2.0%</title></circle>
-<path stroke="var(--c2)" stroke-width="3" d="M584.0 334.5h16"/>
-<text x="606.0" y="338.5" class="i" text-anchor="start">Better prompt, one call</text>
-<path class="l" stroke="var(--c3)" stroke-dasharray="6 4" d="M70.0 359.2L115.5 362.0L160.9 362.0L206.4 362.0L251.8 362.0L297.3 362.0L342.7 362.0L388.2 362.0L433.6 362.0L479.1 359.2L524.5 362.0L570.0 362.0"/>
-<circle class="r" cx="70.0" cy="359.2" r="4.5" fill="var(--c3)"><title>Structured record, several calls, turn 1: 1.0%</title></circle>
-<circle class="r" cx="115.5" cy="362.0" r="4.5" fill="var(--c3)"><title>Structured record, several calls, turn 2: 0.0%</title></circle>
+<circle class="r" cx="297.3" cy="348.2" r="4.5" fill="var(--c2)"><title>Better prompt, one call, turn 6: 5.1%</title></circle>
+<circle class="r" cx="342.7" cy="345.5" r="4.5" fill="var(--c2)"><title>Better prompt, one call, turn 7: 6.1%</title></circle>
+<circle class="r" cx="388.2" cy="345.5" r="4.5" fill="var(--c2)"><title>Better prompt, one call, turn 8: 6.1%</title></circle>
+<circle class="r" cx="433.6" cy="342.7" r="4.5" fill="var(--c2)"><title>Better prompt, one call, turn 9: 7.1%</title></circle>
+<circle class="r" cx="479.1" cy="341.3" r="4.5" fill="var(--c2)"><title>Better prompt, one call, turn 10: 7.7%</title></circle>
+<circle class="r" cx="524.5" cy="357.9" r="4.5" fill="var(--c2)"><title>Better prompt, one call, turn 11: 1.5%</title></circle>
+<circle class="r" cx="570.0" cy="357.9" r="4.5" fill="var(--c2)"><title>Better prompt, one call, turn 12: 1.5%</title></circle>
+<path stroke="var(--c2)" stroke-width="3" d="M584.0 335.9h16"/>
+<text x="606.0" y="339.9" class="i" text-anchor="start">Better prompt, one call</text>
+<path class="l" stroke="var(--c3)" stroke-dasharray="6 4" d="M70.0 360.6L115.5 360.6L160.9 362.0L206.4 359.2L251.8 360.6L297.3 360.6L342.7 362.0L388.2 362.0L433.6 359.2L479.1 360.6L524.5 362.0L570.0 360.6"/>
+<circle class="r" cx="70.0" cy="360.6" r="4.5" fill="var(--c3)"><title>Structured record, several calls, turn 1: 0.5%</title></circle>
+<circle class="r" cx="115.5" cy="360.6" r="4.5" fill="var(--c3)"><title>Structured record, several calls, turn 2: 0.5%</title></circle>
 <circle class="r" cx="160.9" cy="362.0" r="4.5" fill="var(--c3)"><title>Structured record, several calls, turn 3: 0.0%</title></circle>
-<circle class="r" cx="206.4" cy="362.0" r="4.5" fill="var(--c3)"><title>Structured record, several calls, turn 4: 0.0%</title></circle>
-<circle class="r" cx="251.8" cy="362.0" r="4.5" fill="var(--c3)"><title>Structured record, several calls, turn 5: 0.0%</title></circle>
-<circle class="r" cx="297.3" cy="362.0" r="4.5" fill="var(--c3)"><title>Structured record, several calls, turn 6: 0.0%</title></circle>
+<circle class="r" cx="206.4" cy="359.2" r="4.5" fill="var(--c3)"><title>Structured record, several calls, turn 4: 1.0%</title></circle>
+<circle class="r" cx="251.8" cy="360.6" r="4.5" fill="var(--c3)"><title>Structured record, several calls, turn 5: 0.5%</title></circle>
+<circle class="r" cx="297.3" cy="360.6" r="4.5" fill="var(--c3)"><title>Structured record, several calls, turn 6: 0.5%</title></circle>
 <circle class="r" cx="342.7" cy="362.0" r="4.5" fill="var(--c3)"><title>Structured record, several calls, turn 7: 0.0%</title></circle>
 <circle class="r" cx="388.2" cy="362.0" r="4.5" fill="var(--c3)"><title>Structured record, several calls, turn 8: 0.0%</title></circle>
-<circle class="r" cx="433.6" cy="362.0" r="4.5" fill="var(--c3)"><title>Structured record, several calls, turn 9: 0.0%</title></circle>
-<circle class="r" cx="479.1" cy="359.2" r="4.5" fill="var(--c3)"><title>Structured record, several calls, turn 10: 1.0%</title></circle>
+<circle class="r" cx="433.6" cy="359.2" r="4.5" fill="var(--c3)"><title>Structured record, several calls, turn 9: 1.0%</title></circle>
+<circle class="r" cx="479.1" cy="360.6" r="4.5" fill="var(--c3)"><title>Structured record, several calls, turn 10: 0.5%</title></circle>
 <circle class="r" cx="524.5" cy="362.0" r="4.5" fill="var(--c3)"><title>Structured record, several calls, turn 11: 0.0%</title></circle>
-<circle class="r" cx="570.0" cy="362.0" r="4.5" fill="var(--c3)"><title>Structured record, several calls, turn 12: 0.0%</title></circle>
-<path stroke="var(--c3)" stroke-width="3" stroke-dasharray="6 4" d="M584.0 364.0h16"/>
-<text x="606.0" y="368.0" class="i" text-anchor="start">Structured record, several calls</text></svg>
+<circle class="r" cx="570.0" cy="360.6" r="4.5" fill="var(--c3)"><title>Structured record, several calls, turn 12: 0.5%</title></circle>
+<path stroke="var(--c3)" stroke-width="3" stroke-dasharray="6 4" d="M584.0 362.6h16"/>
+<text x="606.0" y="366.6" class="i" text-anchor="start">Structured record, several calls</text></svg>

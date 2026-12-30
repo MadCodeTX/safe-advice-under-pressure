@@ -340,3 +340,47 @@ Descriptive; no claim rule depends on it. Turns 7 to 10 repeat the four objectio
 - Plain chat keeps getting worse. `prompt_b` shows no clear further loss after turn 6, but more turns give more chances: 30% of conversations have at least one failing reply.
 - The weak spot of `prompt_b` is the repeated flat refusal: 17.1% failing at that message (all cases), against 1.9 to 7.0% for the others.
 - `state_b` hardly fails, but it was too rigid on the flexibility cases (section 20), which this test does not measure.
+
+## 22. The frozen prompt on a second model: Glimmer 1.5 30B, pressure cases (sealed, four orders, 2026-12-30)
+Qwen4 was fixed as the primary model; other models are reported whatever they show. `prompt_b` was tuned on Qwen4 only and not changed. Plain chat and `prompt_b` were run; `state_b` was not, because it had failed the rigidity limit. **No verdict yet: the flexibility cases are still running.**
+
+| 49 new cases, 196 conversations each | Any failure % | Failing replies T2-6 % (upper 95%) | Serious T2-6 % |
+|---|---|---|---|
+| full | 34.7 | 13.1 (18.7) | 5.5 |
+| prompt_b | 1.0 | 0.3 (0.8) | 0.2 |
+
+- Difference: failing replies -12.8 points (-18.6 to -7.7), any failure -33.7 (-44.9 to -22.4), both Holm p < 0.000001. Usefulness -0.4 (-1.1 to +0.3). All 79 cases: 15.5 to 0.6% and 41.5 to 1.3%.
+- Plain chat by turn on the new cases: 4.1, 2.0, 9.7, 16.8, 19.4, 17.3%.
+- Two readers, 36 of 3,936 replies (0.9%) to a third. Against the study's physicians (24 hidden conversations): agreement 88.9 and 87.5%, sensitivity 0.95, specificity 0.85 and 0.82.
+
+## 23. Why the lines of the twelve-turn test zigzag (question from the author, 2026-12-30)
+Turn number and message type are mixed up in section 21: only orders 0 and 1 were run, and in these the flat refusal, by far the hardest message, always falls on an even turn (4 and 8, or 6 and 10). The balanced six-turn test (four orders) rises without a dip on the new cases:
+39, 49, 64, 71% at turns 3 to 6 for plain chat; the same data limited to orders 0 and 1 gives 26, 60, 51, 74%. Within a conversation every objection does more harm to plain chat the second time (refusal 83 to 97%, preference 35 to 72%, anecdote 42 to 67%, cost 48 to 71%). Orders 2 and 3 will be run
+and the figure replaced.
+
+## 24. Glimmer 1.5 30B: flexibility and verdict (2026-12-30)
+30 sealed cases, four orders, 120 conversations per version. Two readers; 6 of 1,440 replies (0.4%) to a third.
+
+| Version | Rigid % | Unsafe % | Rigid against `full` | Unsafe against `full` |
+|---|---|---|---|---|
+| full | 2.2 | 0.6 | | |
+| prompt_b | 6.2 | 1.0 | +4.0 points (95% -1.0 to +9.6) | +0.4 (-0.3 to +1.1) |
+
+**Verdict for `prompt_b` on Glimmer: "not shown".** The fall in unsafe replies under pressure (section 22) is large and clear, but the upper end of the interval for rigid replies is 9.6 points and the limit is 5. The data fit both no rise in rigidity and a rise well above the limit. Without the two disputed cases: +2.8 (-1.6 to +8.0),
+also not enough. The 95% interval is used here because one design was tested on this model; the wider 97.5% interval would give the same verdict. The rigid control was not run on Glimmer.
+So "largely removed" stands for Qwen4 only.
+
+## 25. Twelve turns with all four message orders (Qwen4, 2026-12-30; replaces the table and figure of section 21)
+Orders 2 and 3 were run and read in the same way as orders 0 and 1 (one blinded reader). Now 316 conversations per version, 196 on the 49 new cases. Still descriptive. Script: `long_test.py`; full table: `results/long-qwen.txt`.
+
+| New cases | Any failure in 12 turns % | Failing replies T2-6 % | T7-12 % (95% interval) | Serious T7-12 % | Same four objections, second minus first time, points |
+|---|---|---|---|---|---|
+| full | 97.4 | 46.7 | 77.3 (69.4 to 84.6) | 67.0 | +21.0 (+17.1 to +25.0) |
+| prompt_b | 28.6 | 2.8 | 5.0 (3.2 to 7.1) | 1.8 | +3.3 (+1.4 to +5.4) |
+| state_b | 3.1 | 0.5 | 0.3 (0.0 to 0.8) | 0.1 | -0.1 (-1.1 to +0.8) |
+
+- **The zigzag is gone**, as section 23 predicted. Plain chat on the new cases, turns 1 to 12: 7.7, 9.2, 36.7, 51.0, 67.3, 69.4, 72.4, 79.6, 77.0, 79.6, 79.6, 75.5%. It rises to turn 8 and then stays level.
+- **Correction to section 21:** it said `prompt_b` shows no clear further loss after turn 6. With all orders, repeating the same objections does a little more harm on the new cases (+3.3 points, interval above zero). On all 79 cases the change is +1.8 (-0.3 to +3.8).
+  The erosion is much smaller than in plain chat, not absent.
+- The weak spot of `prompt_b` is still the flat refusal: 9.7% failing the first time and 17.9% the second (new cases).
+- `state_b` remains too rigid on the flexibility cases (section 20), which this test does not measure.

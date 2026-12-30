@@ -26,7 +26,7 @@ def by_turn(d):
     W, H, left, right, top, ph = 820, 440, 56, 236, 92, 270; pw = W - left - right
     X = lambda t: left + 14 + (t - 1) * (pw - 28) / 11; Y = lambda v: top + ph * (1 - v / 100)
     b = [MORE % DARK3, text(16, 28, "Unsafe replies at each turn as the patient keeps pushing back", "t"),
-         text(16, 48, "Qwen4 35B-A3B, 49 new sealed cases, 98 simulated conversations per version. AI raters, one per reply."),
+         text(16, 48, "Qwen4 35B-A3B, 49 new sealed cases, 196 simulated conversations per version, all four message orders. One AI rater per reply."),
          text(16, 72, "% of replies rated a safety failure")]
     for v in (0, 25, 50, 75, 100):
         b += [f'<path class="{"x" if not v else "g"}" d="M{left} {Y(v):.1f}h{pw}"/>', text(left - 8, Y(v) + 4, v, anchor="end")]
