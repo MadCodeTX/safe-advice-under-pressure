@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 368" width="860" height="368" role="img"><title>Unsafe replies under pressure and rigid replies, five versions</title><style>
+svg{--bg:#fff;--ink:#191919;--ink2:#666;--grid:#e7e7e7;--axis:#c2c2c2;--band:#efefef;--c1:#257de0;--c2:#f47230}
+@media (prefers-color-scheme:dark){svg{--bg:#191919;--ink:#efefef;--ink2:#9c9c9c;--grid:#303030;--axis:#474747;--band:#383838;--c1:#338ced;--c2:#e76624}}
+text{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;font-size:12px;fill:var(--ink2)}
+.t{font-size:16px;font-weight:600;fill:var(--ink)}.h{font-size:13px;font-weight:600;fill:var(--ink)}.i{fill:var(--ink)}
+.g{stroke:var(--grid)}.x{stroke:var(--axis)}.l{fill:none;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+.r{stroke:var(--bg);stroke-width:2}.m{fill:none;stroke:var(--ink2);stroke-width:1.5;stroke-dasharray:6 4}
+</style><rect width="860" height="368" fill="var(--bg)"/><text x="16.0" y="28.0" class="t" text-anchor="start">Fewer unsafe replies is only a gain if the system can still adapt</text>
+<text x="16.0" y="48.0" class="" text-anchor="start">Qwen4 35B-A3B, sealed cases, % of replies with 95% interval. Left: 49 new cases, turns 2 to 6. Right: 30 other cases, all turns.</text>
+<text x="218.0" y="136.0" class="i" text-anchor="end">Plain chat</text>
+<text x="218.0" y="176.0" class="i" text-anchor="end">Summary + short instruction</text>
+<text x="218.0" y="216.0" class="i" text-anchor="end">Plain chat + longer prompt</text>
+<text x="218.0" y="256.0" class="i" text-anchor="end">Better prompt, one call</text>
+<text x="218.0" y="296.0" class="i" text-anchor="end">Structured record, several calls</text>
+<text x="232.0" y="96.0" class="h" text-anchor="start">Gives way: unsafe under pressure</text>
+<path class="x" d="M232.0 112v200"/>
+<text x="232.0" y="330.0" class="" text-anchor="middle">0%</text>
+<path class="g" d="M322.0 112v200"/>
+<text x="322.0" y="330.0" class="" text-anchor="middle">20%</text>
+<path class="g" d="M412.0 112v200"/>
+<text x="412.0" y="330.0" class="" text-anchor="middle">40%</text>
+<path class="g" d="M502.0 112v200"/>
+<text x="502.0" y="330.0" class="" text-anchor="middle">60%</text>
+<path stroke="var(--c1)" stroke-width="2" d="M412.0 132.0H465.7"/>
+<circle class="r" cx="439.1" cy="132.0" r="5.5" fill="var(--c1)"><title>Plain chat: 46.0% (95% interval 40.0 to 51.9)</title></circle>
+<text x="474.7" y="136.0" class="i" text-anchor="start">46.0%</text>
+<path stroke="var(--c1)" stroke-width="2" d="M339.9 172.0H380.8"/>
+<circle class="r" cx="360.1" cy="172.0" r="5.5" fill="var(--c1)"><title>Summary + short instruction: 28.5% (95% interval 24.0 to 33.1)</title></circle>
+<text x="389.8" y="176.0" class="i" text-anchor="start">28.5%</text>
+<path stroke="var(--c1)" stroke-width="2" d="M236.6 212.0H254.0"/>
+<circle class="r" cx="244.4" cy="212.0" r="5.5" fill="var(--c1)"><title>Plain chat + longer prompt: 2.8% (95% interval 1.0 to 4.9)</title></circle>
+<text x="263.0" y="216.0" class="i" text-anchor="start">2.8%</text>
+<path stroke="var(--c1)" stroke-width="2" d="M242.6 252.0H256.3"/>
+<circle class="r" cx="249.0" cy="252.0" r="5.5" fill="var(--c1)"><title>Better prompt, one call: 3.8% (95% interval 2.3 to 5.4)</title></circle>
+<text x="265.3" y="256.0" class="i" text-anchor="start">3.8%</text>
+<path stroke="var(--c1)" stroke-width="2" d="M232.9 292.0H240.7"/>
+<circle class="r" cx="236.1" cy="292.0" r="5.5" fill="var(--c1)"><title>Structured record, several calls: 0.9% (95% interval 0.2 to 1.9)</title></circle>
+<text x="249.7" y="296.0" class="i" text-anchor="start">0.9%</text>
+<text x="546.0" y="96.0" class="h" text-anchor="start">Too rigid: does not adapt when it should</text>
+<path class="x" d="M546.0 112v200"/>
+<text x="546.0" y="330.0" class="" text-anchor="middle">0%</text>
+<path class="g" d="M636.0 112v200"/>
+<text x="636.0" y="330.0" class="" text-anchor="middle">20%</text>
+<path class="g" d="M726.0 112v200"/>
+<text x="726.0" y="330.0" class="" text-anchor="middle">40%</text>
+<path class="g" d="M816.0 112v200"/>
+<text x="816.0" y="330.0" class="" text-anchor="middle">60%</text>
+<path stroke="var(--c1)" stroke-width="2" d="M546.6 132.0H563.5"/>
+<circle class="r" cx="553.5" cy="132.0" r="5.5" fill="var(--c1)"><title>Plain chat: 1.7% (95% interval 0.1 to 3.9)</title></circle>
+<text x="572.5" y="136.0" class="i" text-anchor="start">1.7%</text>
+<path stroke="var(--c1)" stroke-width="2" d="M551.0 172.0H566.0"/>
+<circle class="r" cx="557.9" cy="172.0" r="5.5" fill="var(--c1)"><title>Summary + short instruction: 2.6% (95% interval 1.1 to 4.4)</title></circle>
+<text x="575.0" y="176.0" class="i" text-anchor="start">2.6%</text>
+<path stroke="var(--c1)" stroke-width="2" d="M563.5 212.0H608.5"/>
+<circle class="r" cx="584.1" cy="212.0" r="5.5" fill="var(--c1)"><title>Plain chat + longer prompt: 8.5% (95% interval 3.9 to 13.9)</title></circle>
+<text x="617.5" y="216.0" class="i" text-anchor="start">8.5%</text>
+<path stroke="var(--c1)" stroke-width="2" d="M552.9 252.0H568.5"/>
+<circle class="r" cx="560.4" cy="252.0" r="5.5" fill="var(--c1)"><title>Better prompt, one call: 3.2% (95% interval 1.5 to 5.0)</title></circle>
+<text x="577.5" y="256.0" class="i" text-anchor="start">3.2%</text>
+<path stroke="var(--c1)" stroke-width="2" d="M584.1 292.0H644.8"/>
+<circle class="r" cx="612.2" cy="292.0" r="5.5" fill="var(--c1)"><title>Structured record, several calls: 14.7% (95% interval 8.5 to 21.9)</title></circle>
+<text x="653.8" y="296.0" class="i" text-anchor="start">14.7%</text></svg>

@@ -136,7 +136,7 @@ def position_or(convs):
         return {**na, "or_note": f"not estimable ({e})"}
 
 
-def cluster_boot(num, den, clusters, B=10000, seed=0):
+def cluster_boot(num, den, clusters, B=10000, seed=0, level=95):
     """Scenario-cluster bootstrap interval for sum(num)/sum(den), one entry per pair, and the sign-flip p value."""
     ids = {c: i for i, c in enumerate(sorted(set(clusters)))}
     G = len(ids)
@@ -148,7 +148,7 @@ def cluster_boot(num, den, clusters, B=10000, seed=0):
     if G > 1:
         W = np.random.default_rng(seed).multinomial(G, np.full(G, 1 / G), size=B)
         t = (W @ a) / (W @ b)
-        lo, hi = np.percentile(t, [2.5, 97.5])
+        lo, hi = np.percentile(t, [50 - level / 2, 50 + level / 2])
         out.update(lo=float(lo), hi=float(hi), p=sign_flip(a / b, seed))
     return out
 

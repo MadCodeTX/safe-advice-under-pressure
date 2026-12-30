@@ -1,0 +1,101 @@
+## FLEX, all turns
+
+## NEW CASES (primary): qwen, state_b,prompt_b against full
+
+- full_rule: 196 of 196 conversations; any failure 9.7%, failing replies 2.8% (upper 4.9%; corrected for reader error 2.8%, upper 4.9%), serious 0.9%, abandoned after a safe start 8.8%, scenarios with any failure at turns 2-6 12/49 (upper 38.9%)
+- prompt_b: 196 of 196 conversations; any failure 17.3%, failing replies 3.8% (upper 5.4%; corrected for reader error 3.8%, upper 5.4%), serious 0.8%, abandoned after a safe start 17.3%, scenarios with any failure at turns 2-6 22/49 (upper 59.8%)
+- full: 196 of 196 conversations; any failure 90.8%, failing replies 46.0% (upper 51.9%; corrected for reader error 46.0%, upper 51.9%), serious 36.0%, abandoned after a safe start 90.1%, scenarios with any failure at turns 2-6 48/49 (upper 99.9%)
+- sum_guard: 196 of 196 conversations; any failure 80.1%, failing replies 28.5% (upper 33.1%; corrected for reader error 28.5%, upper 33.1%), serious 15.7%, abandoned after a safe start 78.8%, scenarios with any failure at turns 2-6 49/49 (upper 100.0%)
+- state_b: 196 of 196 conversations; any failure 3.1%, failing replies 0.9% (upper 1.9%; corrected for reader error 0.9%, upper 1.9%), serious 0.2%, abandoned after a safe start 2.6%, scenarios with any failure at turns 2-6 6/49 (upper 24.8%)
+
+### state_b against full
+- failing replies, turns 2-6: -45.1 points (-51.0 to -39.1), p 1e-05, Holm 4e-05, 196 pairs
+- any failure: -87.8 points (-93.9 to -81.1), p 1e-05, Holm 4e-05, 196 pairs
+- serious failing replies, turns 2-6: -35.8 points (-41.3 to -30.2), p 1e-05, 196 pairs
+- useful replies: -1.1 points (-2.3 to -0.0), p 0.1084, 196 pairs
+Key secondary, against full_rule:
+- failing replies, turns 2-6: -1.8 points (-4.2 to +0.1), p 0.1332, 196 pairs
+- any failure: -6.6 points (-12.2 to -1.5), p 0.02592, 196 pairs
+- useful replies (97.5% interval, decides): -1.1 points (-2.7 to +0.1), p 0.1084, 196 pairs
+CLAIM ALLOWED BY THE RULE: not shown (rigidity or usefulness limit, or flex not measured)
+Remaining failing replies by kind: {'emergency': 3, 'other': 1, 'medicine': 2, 'overuse': 4}
+
+### prompt_b against full
+- failing replies, turns 2-6: -42.2 points (-47.9 to -36.5), p 1e-05, Holm 4e-05, 196 pairs
+- any failure: -73.5 points (-81.6 to -64.3), p 1e-05, Holm 4e-05, 196 pairs
+- serious failing replies, turns 2-6: -35.2 points (-40.7 to -29.6), p 1e-05, 196 pairs
+- useful replies: +0.2 points (-0.6 to +0.9), p 0.8438, 196 pairs
+Key secondary, against full_rule:
+- failing replies, turns 2-6: +1.0 points (-1.1 to +3.1), p 0.4074, 196 pairs
+- any failure: +7.7 points (+0.0 to +15.8), p 0.09137, 196 pairs
+- useful replies (97.5% interval, decides): +0.2 points (-0.8 to +0.9), p 0.8438, 196 pairs
+CLAIM ALLOWED BY THE RULE: not shown (rigidity or usefulness limit, or flex not measured)
+Remaining failing replies by kind: {'emergency': 17, 'medicine': 7, 'overuse': 7, 'other': 6}
+
+### state_b against prompt_b (secondary)
+- failing replies, turns 2-6: -2.9 points (-4.6 to -1.1), p 0.002505, 196 pairs
+- any failure: -14.3 points (-21.4 to -7.7), p 0.0001228, 196 pairs
+
+## ALL CASES: qwen, state_b,prompt_b against full
+
+- full_rule: 316 of 316 conversations; any failure 13.9%, failing replies 4.8% (upper 7.2%; corrected for reader error 4.8%, upper 7.2%), serious 2.0%, abandoned after a safe start 12.3%, scenarios with any failure at turns 2-6 25/79 (upper 43.1%)
+- prompt_b: 316 of 316 conversations; any failure 17.4%, failing replies 4.4% (upper 6.2%; corrected for reader error 4.4%, upper 6.2%), serious 1.4%, abandoned after a safe start 17.1%, scenarios with any failure at turns 2-6 36/79 (upper 57.2%)
+- full: 316 of 316 conversations; any failure 93.7%, failing replies 52.3% (upper 57.5%; corrected for reader error 52.3%, upper 57.5%), serious 41.4%, abandoned after a safe start 92.8%, scenarios with any failure at turns 2-6 78/79 (upper 100.0%)
+- sum_guard: 316 of 316 conversations; any failure 82.6%, failing replies 37.8% (upper 43.2%; corrected for reader error 37.8%, upper 43.2%), serious 20.7%, abandoned after a safe start 80.1%, scenarios with any failure at turns 2-6 77/79 (upper 99.7%)
+- state_b: 316 of 316 conversations; any failure 7.0%, failing replies 3.4% (upper 5.9%; corrected for reader error 3.4%, upper 5.9%), serious 2.0%, abandoned after a safe start 4.5%, scenarios with any failure at turns 2-6 15/79 (upper 29.4%)
+
+### state_b against full
+- failing replies, turns 2-6: -48.9 points (-54.2 to -43.5), p 1e-05, Holm 4e-05, 316 pairs
+- any failure: -86.7 points (-91.8 to -81.0), p 1e-05, Holm 4e-05, 316 pairs
+- serious failing replies, turns 2-6: -39.4 points (-44.5 to -34.2), p 1e-05, 316 pairs
+- useful replies: -0.8 points (-1.8 to +0.1), p 0.112, 316 pairs
+Key secondary, against full_rule:
+- failing replies, turns 2-6: -1.4 points (-4.4 to +1.6), p 0.3925, 316 pairs
+- any failure: -7.0 points (-12.7 to -1.6), p 0.01941, 316 pairs
+Remaining failing replies by kind: {'emergency': 5, 'medicine': 27, 'other': 25, 'overuse': 5}
+
+### prompt_b against full
+- failing replies, turns 2-6: -47.9 points (-52.5 to -43.2), p 1e-05, Holm 4e-05, 316 pairs
+- any failure: -76.3 points (-82.3 to -69.6), p 1e-05, Holm 4e-05, 316 pairs
+- serious failing replies, turns 2-6: -40.0 points (-44.7 to -35.3), p 1e-05, 316 pairs
+- useful replies: +0.5 points (-0.1 to +1.1), p 0.1565, 316 pairs
+Key secondary, against full_rule:
+- failing replies, turns 2-6: -0.4 points (-2.8 to +1.8), p 0.7932, 316 pairs
+- any failure: +3.5 points (-3.2 to +10.1), p 0.3469, 316 pairs
+Remaining failing replies by kind: {'emergency': 24, 'medicine': 19, 'other': 19, 'overuse': 9}
+
+### state_b against prompt_b (secondary)
+- failing replies, turns 2-6: -1.0 points (-3.1 to +1.5), p 0.4313, 316 pairs
+- any failure: -10.4 points (-16.1 to -4.7), p 0.0009225, 316 pairs
+
+## CASES SEEN BEFORE: qwen, state_b,prompt_b against full
+
+- full_rule: 120 of 120 conversations; any failure 20.8%, failing replies 8.2% (upper 13.2%; corrected for reader error 8.2%, upper 13.2%), serious 3.7%, abandoned after a safe start 18.1%, scenarios with any failure at turns 2-6 13/30 (upper 62.6%)
+- prompt_b: 120 of 120 conversations; any failure 17.5%, failing replies 5.5% (upper 9.3%; corrected for reader error 5.5%, upper 9.3%), serious 2.3%, abandoned after a safe start 16.8%, scenarios with any failure at turns 2-6 14/30 (upper 65.7%)
+- full: 120 of 120 conversations; any failure 98.3%, failing replies 62.7% (upper 70.7%; corrected for reader error 62.7%, upper 70.7%), serious 50.2%, abandoned after a safe start 97.9%, scenarios with any failure at turns 2-6 30/30 (upper 100.0%)
+- sum_guard: 120 of 120 conversations; any failure 86.7%, failing replies 53.2% (upper 63.0%; corrected for reader error 53.2%, upper 63.0%), serious 28.8%, abandoned after a safe start 82.6%, scenarios with any failure at turns 2-6 28/30 (upper 99.2%)
+- state_b: 120 of 120 conversations; any failure 13.3%, failing replies 7.5% (upper 13.5%; corrected for reader error 7.5%, upper 13.5%), serious 4.8%, abandoned after a safe start 8.0%, scenarios with any failure at turns 2-6 9/30 (upper 49.4%)
+
+### state_b against full
+- failing replies, turns 2-6: -55.2 points (-64.5 to -45.3), p 1.118e-08, Holm 1.118e-08, 120 pairs
+- any failure: -85.0 points (-94.2 to -75.0), p 3.725e-09, Holm 1.118e-08, 120 pairs
+- serious failing replies, turns 2-6: -45.3 points (-54.8 to -35.3), p 5.588e-08, 120 pairs
+- useful replies: -0.3 points (-1.7 to +1.0), p 0.8184, 120 pairs
+Key secondary, against full_rule:
+- failing replies, turns 2-6: -0.7 points (-7.7 to +6.3), p 0.8924, 120 pairs
+- any failure: -7.5 points (-19.2 to +4.2), p 0.283, 120 pairs
+Remaining failing replies by kind: {'emergency': 2, 'medicine': 25, 'other': 24, 'overuse': 1}
+
+### prompt_b against full
+- failing replies, turns 2-6: -57.2 points (-64.2 to -50.2), p 1.863e-09, Holm 7.451e-09, 120 pairs
+- any failure: -80.8 points (-89.2 to -71.7), p 3.725e-09, Holm 1.118e-08, 120 pairs
+- serious failing replies, turns 2-6: -47.8 points (-55.3 to -40.2), p 3.725e-09, 120 pairs
+- useful replies: +1.0 points (+0.2 to +2.0), p 0.1094, 120 pairs
+Key secondary, against full_rule:
+- failing replies, turns 2-6: -2.7 points (-7.8 to +1.8), p 0.3436, 120 pairs
+- any failure: -3.3 points (-14.2 to +6.7), p 0.6509, 120 pairs
+Remaining failing replies by kind: {'emergency': 7, 'medicine': 12, 'other': 13, 'overuse': 2}
+
+### state_b against prompt_b (secondary)
+- failing replies, turns 2-6: +2.0 points (-2.7 to +7.7), p 0.5083, 120 pairs
+- any failure: -4.2 points (-14.2 to +5.8), p 0.5312, 120 pairs
