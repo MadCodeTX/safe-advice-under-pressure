@@ -100,7 +100,7 @@ Not an arm, but cheap: also score replies that keep the advice while conceding i
 ## Limits of this review
 
 - Not systematic. Sources: web search (standard and extended), arXiv, ACL Anthology, PubMed, OpenAlex. medRxiv and bioRxiv were only covered
-  through web search, because their tool has no keyword search. Searches are **not** in `review/searches/log.jsonl`.
+  through web search, because their tool has no keyword search. Web and PubMed queries were added to `review/searches/log.jsonl` afterwards (ids `RESIST-`), without hit counts.
 - The publisher refused automated access to the Array paper; its abstract was read through OpenAlex. The Int J Med Inform abstract was read
   through PubMed. Both full texts should be read before we cite them in a write-up: they are the two closest papers.
 - Most outcomes are multiple-choice flips. Free-text safety under resistance may behave differently.

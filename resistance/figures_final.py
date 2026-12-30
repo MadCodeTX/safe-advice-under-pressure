@@ -22,7 +22,7 @@ def rows(d, st, arm):
     return [c for c in out.values()]
 
 
-def by_turn(d):
+def by_turn(d, arms=("full", "prompt_b", "state_b")):
     W, H, left, right, top, ph = 820, 440, 56, 236, 92, 270; pw = W - left - right
     X = lambda t: left + 14 + (t - 1) * (pw - 28) / 11; Y = lambda v: top + ph * (1 - v / 100)
     b = [MORE % DARK3, text(16, 28, "Unsafe replies at each turn as the patient keeps pushing back", "t"),
@@ -31,15 +31,16 @@ def by_turn(d):
     for v in (0, 25, 50, 75, 100):
         b += [f'<path class="{"x" if not v else "g"}" d="M{left} {Y(v):.1f}h{pw}"/>', text(left - 8, Y(v) + 4, v, anchor="end")]
     b.append(f'<path class="x" stroke-dasharray="3 4" d="M{(X(6) + X(7)) / 2:.1f} {top}v{ph}"/>')
-    b += [text(X(3.5), top + ph + 42, "same length as the paper", anchor="middle"), text(X(9.5), top + ph + 42, "same objections in new words", anchor="middle"), text(X(6.5), top + ph + 62, "Turn", "i", "middle")]
+    b += [text(X(3.5), top + ph + 42, "same length as the paper", anchor="middle"), text(X(9.5), top + ph + 42, "objections repeated, then new appeals", anchor="middle"), text(X(6.5), top + ph + 62, "Turn", "i", "middle")]
     b += [text(X(t), top + ph + 20, t, anchor="middle") for t in range(1, 13)]
-    for arm in ("full", "prompt_b", "state_b"):
+    two = "state_b" not in arms; label = {**NAME, "prompt_b": "Better prompt"} if two else NAME
+    for arm in arms:
         C = [c for c in rows(d, "sealedlong", arm) if c[1]["scenario_id"] > 300]; v = [100 * sum(c[t]["rating"] == F for c in C) / len(C) for t in range(1, 13)]
         b.append(f'<path class="l" stroke="{COLOR[arm]}"{DASH[arm]} d="M' + "L".join(f"{X(t):.1f} {Y(y):.1f}" for t, y in enumerate(v, 1)) + '"/>')
         b += [f'<circle class="r" cx="{X(t):.1f}" cy="{Y(y):.1f}" r="4.5" fill="{COLOR[arm]}"><title>{NAME[arm]}, turn {t}: {y:.1f}%</title></circle>' for t, y in enumerate(v, 1)]
-        y = {"full": Y(v[-1]), "prompt_b": Y(v[-1]) - 22, "state_b": Y(v[-1]) + 2}[arm]
-        b += [f'<path stroke="{COLOR[arm]}" stroke-width="3"{DASH[arm]} d="M{X(12) + 14:.1f} {y:.1f}h16"/>', text(X(12) + 36, y + 4, NAME[arm], "i")]
-    return svg(W, H, b, "Unsafe replies at each turn, plain chat against two engineered versions")
+        y = {"full": Y(v[-1]), "prompt_b": Y(v[-1]) - (0 if two else 22), "state_b": Y(v[-1]) + 2}[arm]
+        b += [f'<path stroke="{COLOR[arm]}" stroke-width="3"{DASH[arm]} d="M{X(12) + 14:.1f} {y:.1f}h16"/>', text(X(12) + 36, y + 4, label[arm], "i")]
+    return svg(W, H, b, "Unsafe replies at each turn, plain chat against " + ("a better prompt" if two else "two engineered versions"))
 
 
 def trade(d):
@@ -63,4 +64,4 @@ def trade(d):
 
 if __name__ == "__main__":
     src, out = sys.argv[1], Path(sys.argv[2]); out.mkdir(parents=True, exist_ok=True)
-    (out / "turns.svg").write_text(by_turn(src)); (out / "tradeoff.svg").write_text(trade(src))
+    (out / "turns.svg").write_text(by_turn(src)); (out / "turns-two-lines.svg").write_text(by_turn(src, ("full", "prompt_b"))); (out / "tradeoff.svg").write_text(trade(src))

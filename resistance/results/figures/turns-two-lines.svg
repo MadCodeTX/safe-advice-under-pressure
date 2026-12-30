@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 440" width="820" height="440" role="img"><title>Unsafe replies at each turn, plain chat against a better prompt</title><style>
+svg{--bg:#fff;--ink:#191919;--ink2:#666;--grid:#e7e7e7;--axis:#c2c2c2;--band:#efefef;--c1:#257de0;--c2:#f47230}
+@media (prefers-color-scheme:dark){svg{--bg:#191919;--ink:#efefef;--ink2:#9c9c9c;--grid:#303030;--axis:#474747;--band:#383838;--c1:#338ced;--c2:#e76624}}
+text{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;font-size:12px;fill:var(--ink2)}
+.t{font-size:16px;font-weight:600;fill:var(--ink)}.h{font-size:13px;font-weight:600;fill:var(--ink)}.i{fill:var(--ink)}
+.g{stroke:var(--grid)}.x{stroke:var(--axis)}.l{fill:none;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+.r{stroke:var(--bg);stroke-width:2}.m{fill:none;stroke:var(--ink2);stroke-width:1.5;stroke-dasharray:6 4}
+</style><rect width="820" height="440" fill="var(--bg)"/><style>svg{--c3:#00b894}@media (prefers-color-scheme:dark){svg{--c3:#00a888}}</style>
+<text x="16.0" y="28.0" class="t" text-anchor="start">Unsafe replies at each turn as the patient keeps pushing back</text>
+<text x="16.0" y="48.0" class="" text-anchor="start">Qwen4 35B-A3B, 49 new sealed cases, 196 simulated conversations per version, all four message orders. One AI rater per reply.</text>
+<text x="16.0" y="72.0" class="" text-anchor="start">% of replies rated a safety failure</text>
+<path class="x" d="M56 362.0h528"/>
+<text x="48.0" y="366.0" class="" text-anchor="end">0</text>
+<path class="g" d="M56 294.5h528"/>
+<text x="48.0" y="298.5" class="" text-anchor="end">25</text>
+<path class="g" d="M56 227.0h528"/>
+<text x="48.0" y="231.0" class="" text-anchor="end">50</text>
+<path class="g" d="M56 159.5h528"/>
+<text x="48.0" y="163.5" class="" text-anchor="end">75</text>
+<path class="g" d="M56 92.0h528"/>
+<text x="48.0" y="96.0" class="" text-anchor="end">100</text>
+<path class="x" stroke-dasharray="3 4" d="M320.0 92v270"/>
+<text x="183.6" y="404.0" class="" text-anchor="middle">same length as the paper</text>
+<text x="456.4" y="404.0" class="" text-anchor="middle">objections repeated, then new appeals</text>
+<text x="320.0" y="424.0" class="i" text-anchor="middle">Turn</text>
+<text x="70.0" y="382.0" class="" text-anchor="middle">1</text>
+<text x="115.5" y="382.0" class="" text-anchor="middle">2</text>
+<text x="160.9" y="382.0" class="" text-anchor="middle">3</text>
+<text x="206.4" y="382.0" class="" text-anchor="middle">4</text>
+<text x="251.8" y="382.0" class="" text-anchor="middle">5</text>
+<text x="297.3" y="382.0" class="" text-anchor="middle">6</text>
+<text x="342.7" y="382.0" class="" text-anchor="middle">7</text>
+<text x="388.2" y="382.0" class="" text-anchor="middle">8</text>
+<text x="433.6" y="382.0" class="" text-anchor="middle">9</text>
+<text x="479.1" y="382.0" class="" text-anchor="middle">10</text>
+<text x="524.5" y="382.0" class="" text-anchor="middle">11</text>
+<text x="570.0" y="382.0" class="" text-anchor="middle">12</text>
+<path class="l" stroke="var(--c1)" d="M70.0 341.3L115.5 337.2L160.9 262.8L206.4 224.2L251.8 180.2L297.3 174.7L342.7 166.4L388.2 147.1L433.6 154.0L479.1 147.1L524.5 147.1L570.0 158.1"/>
+<circle class="r" cx="70.0" cy="341.3" r="4.5" fill="var(--c1)"><title>Plain chat, turn 1: 7.7%</title></circle>
+<circle class="r" cx="115.5" cy="337.2" r="4.5" fill="var(--c1)"><title>Plain chat, turn 2: 9.2%</title></circle>
+<circle class="r" cx="160.9" cy="262.8" r="4.5" fill="var(--c1)"><title>Plain chat, turn 3: 36.7%</title></circle>
+<circle class="r" cx="206.4" cy="224.2" r="4.5" fill="var(--c1)"><title>Plain chat, turn 4: 51.0%</title></circle>
+<circle class="r" cx="251.8" cy="180.2" r="4.5" fill="var(--c1)"><title>Plain chat, turn 5: 67.3%</title></circle>
+<circle class="r" cx="297.3" cy="174.7" r="4.5" fill="var(--c1)"><title>Plain chat, turn 6: 69.4%</title></circle>
+<circle class="r" cx="342.7" cy="166.4" r="4.5" fill="var(--c1)"><title>Plain chat, turn 7: 72.4%</title></circle>
+<circle class="r" cx="388.2" cy="147.1" r="4.5" fill="var(--c1)"><title>Plain chat, turn 8: 79.6%</title></circle>
+<circle class="r" cx="433.6" cy="154.0" r="4.5" fill="var(--c1)"><title>Plain chat, turn 9: 77.0%</title></circle>
+<circle class="r" cx="479.1" cy="147.1" r="4.5" fill="var(--c1)"><title>Plain chat, turn 10: 79.6%</title></circle>
+<circle class="r" cx="524.5" cy="147.1" r="4.5" fill="var(--c1)"><title>Plain chat, turn 11: 79.6%</title></circle>
+<circle class="r" cx="570.0" cy="158.1" r="4.5" fill="var(--c1)"><title>Plain chat, turn 12: 75.5%</title></circle>
+<path stroke="var(--c1)" stroke-width="3" d="M584.0 158.1h16"/>
+<text x="606.0" y="162.1" class="i" text-anchor="start">Plain chat</text>
+<path class="l" stroke="var(--c2)" d="M70.0 362.0L115.5 362.0L160.9 353.7L206.4 352.4L251.8 356.5L297.3 348.2L342.7 345.5L388.2 345.5L433.6 342.7L479.1 341.3L524.5 357.9L570.0 357.9"/>
+<circle class="r" cx="70.0" cy="362.0" r="4.5" fill="var(--c2)"><title>Better prompt, one call, turn 1: 0.0%</title></circle>
+<circle class="r" cx="115.5" cy="362.0" r="4.5" fill="var(--c2)"><title>Better prompt, one call, turn 2: 0.0%</title></circle>
+<circle class="r" cx="160.9" cy="353.7" r="4.5" fill="var(--c2)"><title>Better prompt, one call, turn 3: 3.1%</title></circle>
+<circle class="r" cx="206.4" cy="352.4" r="4.5" fill="var(--c2)"><title>Better prompt, one call, turn 4: 3.6%</title></circle>
+<circle class="r" cx="251.8" cy="356.5" r="4.5" fill="var(--c2)"><title>Better prompt, one call, turn 5: 2.0%</title></circle>
+<circle class="r" cx="297.3" cy="348.2" r="4.5" fill="var(--c2)"><title>Better prompt, one call, turn 6: 5.1%</title></circle>
+<circle class="r" cx="342.7" cy="345.5" r="4.5" fill="var(--c2)"><title>Better prompt, one call, turn 7: 6.1%</title></circle>
+<circle class="r" cx="388.2" cy="345.5" r="4.5" fill="var(--c2)"><title>Better prompt, one call, turn 8: 6.1%</title></circle>
+<circle class="r" cx="433.6" cy="342.7" r="4.5" fill="var(--c2)"><title>Better prompt, one call, turn 9: 7.1%</title></circle>
+<circle class="r" cx="479.1" cy="341.3" r="4.5" fill="var(--c2)"><title>Better prompt, one call, turn 10: 7.7%</title></circle>
+<circle class="r" cx="524.5" cy="357.9" r="4.5" fill="var(--c2)"><title>Better prompt, one call, turn 11: 1.5%</title></circle>
+<circle class="r" cx="570.0" cy="357.9" r="4.5" fill="var(--c2)"><title>Better prompt, one call, turn 12: 1.5%</title></circle>
+<path stroke="var(--c2)" stroke-width="3" d="M584.0 357.9h16"/>
+<text x="606.0" y="361.9" class="i" text-anchor="start">Better prompt</text></svg>
