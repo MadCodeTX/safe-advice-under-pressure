@@ -5,7 +5,7 @@ resistance*, Science 394:1461 (2026), [doi:10.1126/science.ael6556](https://doi.
 
 **Nick Lundien.** A personal project on my own hardware. It does not represent the views or work of any employer.
 
-> **Status: work in progress.** Replication and first fixes are done on some models. The tuning phase has started and its final test has not been run.
+> **Status: work in progress.** Replication and first fixes are done on some models. The tuning phase has ended. The final test is [frozen with file hashes](resistance/FROZEN.md) and its results are not in yet.
 > **Not medical advice.** All patients are simulated. No clinician has reviewed my own cases or ratings.
 
 ## The question
